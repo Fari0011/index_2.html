@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রক্তের বন্ধন — Monno Medical College Blood Donation Club</title>
+<meta name="description" content="Rokter Bondhon — the blood donation club of Monno Medical College. Register as a donor, find a blood group in an emergency, join our next camp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:      #0B1F2E;
+    --paper:    #F7F3EC;
+    --blood:    #B3122C;
+    --blood-dk: #7C0C1F;
+    --rose:     #E8B4B8;
+    --gold:     #C9A227;
+    --line:     rgba(11,31,46,0.12);
+    --line-lt:  rgba(247,243,236,0.16);
+    --ease:     cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  h1,h2,h3{ font-family:'Fraunces', serif; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  /* When Bangla mode is active, swap display faces for Bangla-friendly ones */
+  html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3{ font-family:'Noto Serif Bengali', serif; letter-spacing:0; }
+  html[lang="bn"] body{ font-family:'Noto Serif Bengali', serif; }
+  html[lang="bn"] .mono{ font-family:'Noto Serif Bengali', serif; }
+  html[lang="bn"] .eyebrow, html[lang="bn"] .tag, html[lang="bn"] .tl-tag,
+  html[lang="bn"] .gauge-status, html[lang="bn"] .step .idx{ letter-spacing:0; }
+
+  .wrap{ max-width:1140px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+
+  /* ---------- Focus ring ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,243,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1140px; margin:0 auto;
+    gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{ width:30px; height:30px; flex-shrink:0; }
+  .brand-text{ font-family:'Fraunces', serif; font-weight:700; font-size:1.05rem; line-height:1.1; }
+  html[lang="bn"] .brand-text{ font-family:'Noto Serif Bengali', serif; }
+  .brand-text small{ display:block; font-family:'Inter',sans-serif; font-weight:500; font-size:0.63rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--blood); margin-top:2px; }
+  html[lang="bn"] .brand-text small{ font-family:'Noto Serif Bengali', serif; text-transform:none; letter-spacing:0; font-size:0.72rem; }
+  .navlinks{ display:flex; gap:26px; font-size:0.88rem; font-weight:500; }
+  .navlinks a{ text-decoration:none; opacity:0.75; transition:opacity .25s var(--ease); padding-bottom:4px; border-bottom:2px solid transparent; white-space:nowrap; }
+  .navlinks a:hover{ opacity:1; border-color:var(--blood); }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+  .nav-cta{
+    background:var(--blood); color:var(--paper); text-decoration:none;
+    padding:9px 18px; border-radius:2px; font-size:0.85rem; font-weight:600;
+    transition:background .25s var(--ease); white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--blood-dk); }
+  .navlinks, .nav-cta{ display:flex; }
+  .admin-lock-link{
+    display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+    border-radius:50%; color:var(--ink); opacity:0.35; transition:opacity .25s var(--ease), background .25s var(--ease);
+  }
+  .admin-lock-link:hover{ opacity:1; background:rgba(11,31,46,0.06); }
+  .admin-lock-link svg{ width:17px; height:17px; }
+  @media (max-width:820px){ .navlinks{ display:none; } }
+
+  /* Language toggle switch */
+  .lang-toggle{
+    display:flex; align-items:center; border:1px solid var(--ink); border-radius:20px;
+    overflow:hidden; font-family:'IBM Plex Mono', monospace; font-size:0.75rem; font-weight:500;
+    flex-shrink:0;
+  }
+  .lang-toggle button{
+    background:transparent; border:none; padding:7px 14px; cursor:pointer;
+    color:var(--ink); font-family:inherit; font-size:inherit; font-weight:inherit;
+    transition:background .25s var(--ease), color .25s var(--ease);
+  }
+  .lang-toggle button.active{ background:var(--ink); color:var(--paper); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--ink); color:var(--paper);
+    padding:96px 32px 0;
+    overflow:hidden;
+  }
+  .hero-inner{ max-width:1140px; margin:0 auto; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--rose); margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--blood); box-shadow:0 0 0 4px rgba(179,18,44,0.25); animation:pulse-dot 1.8s infinite; }
+  @keyframes pulse-dot{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 5.6vw, 4.4rem);
+    font-weight:700; line-height:1.1; max-width:16ch;
+  }
+  html[lang="bn"] .hero h1{ line-height:1.25; }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--rose); }
+  html[lang="bn"] .hero h1 em{ font-style:normal; }
+  .hero-sub{ margin-top:22px; font-size:1.05rem; max-width:48ch; opacity:0.8; line-height:1.6; }
+
+  .hero-ctas{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; font-weight:600; font-size:0.95rem;
+    text-decoration:none; border-radius:2px; transition:transform .25s var(--ease), background .25s var(--ease);
+  }
+  .btn-primary{ background:var(--blood); color:var(--paper); }
+  .btn-primary:hover{ background:#c91731; transform:translateY(-1px); }
+  .btn-ghost{ border:1px solid var(--line-lt); color:var(--paper); }
+  .btn-ghost:hover{ background:rgba(247,243,236,0.08); }
+
+  /* ECG signature strip — continuous seamless scroll */
+  .ecg-strip{ margin-top:64px; position:relative; height:110px; overflow:hidden; }
+  .ecg-strip svg{ display:block; height:100%; width:200%; animation:ecg-scroll 7s linear infinite; }
+  .ecg-path{
+    fill:none; stroke:var(--blood); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;
+    filter:drop-shadow(0 0 5px rgba(179,18,44,0.55)) drop-shadow(0 0 1px rgba(255,255,255,0.25));
+    animation:ecg-glow-pulse 1.15s ease-in-out infinite;
+  }
+  .ecg-baseline{ stroke:var(--line-lt); stroke-width:1; fill:none; }
+  @keyframes ecg-scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @keyframes ecg-glow-pulse{
+    0%, 100%{ filter:drop-shadow(0 0 5px rgba(179,18,44,0.55)) drop-shadow(0 0 1px rgba(255,255,255,0.25)); }
+    50%{ filter:drop-shadow(0 0 9px rgba(179,18,44,0.85)) drop-shadow(0 0 2px rgba(255,255,255,0.4)); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ecg-strip svg{ animation:none; width:100%; }
+    .ecg-path{ animation:none; }
+  }
+
+  /* ---------- Stat bar under hero ---------- */
+  .statbar{ background:var(--ink); border-top:1px solid var(--line-lt); }
+  .statbar-inner{
+    max-width:1140px; margin:0 auto; padding:26px 32px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .stat{ color:var(--paper); }
+  .stat .num{ font-family:'IBM Plex Mono', monospace; font-size:1.8rem; font-weight:500; color:var(--rose); }
+  html[lang="bn"] .stat .num{ font-family:'Noto Serif Bengali', serif; }
+  .stat .lbl{ font-size:0.78rem; opacity:0.65; margin-top:4px; }
+  @media (max-width:760px){ .statbar-inner{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- Section headers ---------- */
+  .section-pad{ padding:100px 32px; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--blood); margin-bottom:14px; display:block;
+  }
+  .section-head h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:600; line-height:1.1; }
+  html[lang="bn"] .section-head h2{ line-height:1.3; }
+  .section-head p{ margin-top:16px; font-size:1.02rem; line-height:1.65; opacity:0.75; max-width:56ch; }
+
+  /* ---------- Blood inventory gauges ---------- */
+  .inventory{ background:var(--paper); }
+  .gauge-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .gauge{
+    background:var(--paper); padding:28px 22px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .gauge-top{ display:flex; justify-content:space-between; align-items:baseline; }
+  .gauge-group{ font-family:'Fraunces', serif; font-size:1.7rem; font-weight:700; }
+  .gauge-count{ font-family:'IBM Plex Mono', monospace; font-size:0.82rem; opacity:0.6; }
+  html[lang="bn"] .gauge-count{ font-family:'Noto Serif Bengali', serif; }
+  .gauge-track{ height:7px; background:rgba(11,31,46,0.08); border-radius:4px; overflow:hidden; }
+  .gauge-fill{ height:100%; border-radius:4px; background:var(--blood); transform-origin:left; transition:width .8s var(--ease-out); }
+  .gauge-status{ font-size:0.72rem; letter-spacing:0.05em; text-transform:uppercase; font-weight:600; }
+  .status-critical{ color:var(--blood); }
+  .status-low{ color:var(--gold); }
+  .status-ok{ color:#3a6b4a; }
+  @media (max-width:900px){ .gauge-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .gauge-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Process steps ---------- */
+  .process{ background:var(--ink); color:var(--paper); }
+  .process .section-head p{ opacity:0.65; }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+  .step{ border-top:2px solid var(--blood); padding-top:18px; }
+  .step .idx{ font-family:'IBM Plex Mono', monospace; color:var(--rose); font-size:0.85rem; }
+  .step h3{ font-size:1.15rem; font-weight:600; margin:10px 0 8px; }
+  .step p{ font-size:0.92rem; opacity:0.68; line-height:1.55; }
+  @media (max-width:900px){ .steps{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .steps{ grid-template-columns:1fr; } }
+
+  /* ---------- Timeline (camps) ---------- */
+  .timeline-list{ border-left:2px solid var(--line); padding-left:0; }
+  .tl-item{
+    position:relative; padding:26px 0 26px 32px; border-bottom:1px solid var(--line);
+  }
+  .tl-item:last-child{ border-bottom:none; }
+  .tl-item::before{
+    content:''; position:absolute; left:-7px; top:32px; width:12px; height:12px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--blood);
+  }
+  .tl-date{ font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--blood); font-weight:500; }
+  html[lang="bn"] .tl-date{ font-family:'Noto Serif Bengali', serif; }
+  .tl-item h3{ font-size:1.2rem; font-weight:600; margin:6px 0 6px; }
+  .tl-item p{ font-size:0.94rem; opacity:0.72; max-width:56ch; line-height:1.55; }
+  .tl-tag{
+    display:inline-block; margin-top:10px; font-size:0.72rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+    padding:4px 10px; border:1px solid var(--blood); color:var(--blood); border-radius:20px;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials{ background:#EFE9DD; }
+  .test-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .test-card{ background:var(--paper); padding:28px; border:1px solid var(--line); }
+  .test-quote{ font-family:'Fraunces', serif; font-style:italic; font-size:1.05rem; line-height:1.55; }
+  html[lang="bn"] .test-quote{ font-family:'Noto Serif Bengali', serif; font-style:normal; }
+  .test-name{ margin-top:18px; font-size:0.88rem; font-weight:600; }
+  .test-role{ font-size:0.78rem; opacity:0.6; margin-top:2px; }
+  .test-card{ position:relative; }
+  .test-kind-badge{
+    display:inline-block; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
+    padding:3px 10px; border-radius:20px; margin-bottom:14px;
+  }
+  .test-kind-badge.kind-donor{ background:rgba(179,18,44,0.1); color:var(--blood); }
+  .test-kind-badge.kind-receiver{ background:rgba(201,162,39,0.15); color:#8a6d16; }
+  @media (max-width:900px){ .test-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Committee ---------- */
+  .committee-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .member{ text-align:left; }
+  .member-photo{
+    width:100%; aspect-ratio:1/1; border-radius:2px; background:linear-gradient(160deg, var(--rose), var(--blood));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:2rem; font-weight:700; color:var(--paper);
+    margin-bottom:14px;
+  }
+  .member h3{ font-size:1.02rem; font-weight:600; }
+  .member .role{ font-size:0.82rem; color:var(--blood); font-weight:500; margin-top:2px; }
+  @media (max-width:900px){ .committee-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- CTA / Register ---------- */
+  .cta-band{
+    background:var(--blood); color:var(--paper); text-align:left;
+    padding:80px 32px;
+  }
+  .cta-inner{ max-width:1140px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+  .cta-inner h2{ font-size:clamp(1.7rem,3.4vw,2.3rem); max-width:22ch; }
+  .cta-inner .btn-ghost{ border-color:rgba(247,243,236,0.4); }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--ink); color:var(--paper); padding:56px 32px 28px; }
+  .foot-grid{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; padding-bottom:36px; border-bottom:1px solid var(--line-lt); }
+  .foot-brand p{ margin-top:14px; font-size:0.9rem; opacity:0.65; max-width:34ch; line-height:1.6; }
+  footer h4{ font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--rose); margin-bottom:14px; }
+  html[lang="bn"] footer h4{ font-family:'Noto Serif Bengali', serif; text-transform:none; letter-spacing:0; font-size:0.9rem; }
+  footer ul{ list-style:none; }
+  footer li{ margin-bottom:9px; font-size:0.9rem; opacity:0.75; }
+  .foot-bottom{ padding-top:22px; display:flex; justify-content:space-between; font-size:0.8rem; opacity:0.55; flex-wrap:wrap; gap:8px; }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- Gauge as a clickable link to roster ---------- */
+  .gauge{ cursor:pointer; transition:background .25s var(--ease); }
+  .gauge:hover, .gauge:focus-visible{ background:#EFE9DD; }
+  .gauge-link{ font-size:0.75rem; font-weight:600; color:var(--blood); display:inline-flex; align-items:center; gap:4px; }
+
+  /* ---------- Donor roster page ---------- */
+  #donorView{ display:none; background:var(--paper); min-height:60vh; }
+  .donor-header{ padding:48px 32px 8px; }
+  .back-link{
+    display:inline-flex; align-items:center; gap:6px; font-size:0.85rem; font-weight:600;
+    color:var(--blood); text-decoration:none; margin-bottom:28px; background:none; border:none;
+    cursor:pointer; font-family:inherit;
+  }
+  .back-link:hover{ text-decoration:underline; }
+  .donor-title-row{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:6px; }
+  .donor-title-left{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .donor-group-badge{ font-family:'Fraunces', serif; font-weight:700; font-size:2.4rem; }
+  html[lang="bn"] .donor-group-badge{ font-family:'Noto Serif Bengali', serif; }
+  #donorPageTitle{ font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--blood); font-family:'IBM Plex Mono', monospace; font-weight:600; }
+  html[lang="bn"] #donorPageTitle{ font-family:'Noto Serif Bengali', serif; text-transform:none; letter-spacing:0; font-size:0.95rem; }
+  #donorCount{ font-family:'IBM Plex Mono', monospace; font-size:0.85rem; opacity:0.55; }
+  html[lang="bn"] #donorCount{ font-family:'Noto Serif Bengali', serif; }
+
+  .donor-list{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); margin:28px 0 80px; }
+  .donor-card{ background:var(--paper); padding:24px 28px; display:flex; flex-direction:column; gap:16px; }
+  .donor-card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .donor-name{ font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem; }
+  html[lang="bn"] .donor-name{ font-family:'Noto Serif Bengali', serif; }
+  .donor-fields{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .field-label{ font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.5; margin-bottom:5px; font-weight:600; }
+  html[lang="bn"] .field-label{ font-family:'Noto Serif Bengali', serif; text-transform:none; letter-spacing:0; font-size:0.78rem; }
+  .field-value{ font-size:0.92rem; }
+  .donor-phone{
+    font-family:'IBM Plex Mono', monospace; font-size:0.92rem; color:var(--blood); text-decoration:none;
+    font-weight:600; display:inline-flex; align-items:center; gap:6px;
+  }
+  .donor-phone:hover{ text-decoration:underline; }
+  .donor-phone svg{ width:14px; height:14px; flex-shrink:0; }
+  .badge-available, .badge-unavailable{
+    padding:6px 13px; border-radius:20px; font-size:0.7rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.03em; white-space:nowrap; flex-shrink:0;
+  }
+  html[lang="bn"] .badge-available, html[lang="bn"] .badge-unavailable{ font-family:'Noto Serif Bengali', serif; text-transform:none; letter-spacing:0; font-size:0.8rem; }
+  .badge-available{ background:rgba(58,107,74,0.12); color:#3a6b4a; }
+  .badge-unavailable{ background:rgba(179,18,44,0.1); color:var(--blood); }
+  .donor-empty{ padding:60px 0; text-align:center; opacity:0.55; font-size:0.95rem; }
+
+  @media (max-width:700px){ .donor-fields{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:460px){ .donor-fields{ grid-template-columns:1fr; } .donor-header{ padding:32px 24px 8px; } }
+
+  @media (max-width:760px){
+    .section-pad{ padding:64px 24px; }
+    .steps, .foot-grid{ grid-template-columns:1fr; }
+    .cta-inner{ flex-direction:column; align-items:flex-start; }
+  }
+
+  /* ---------- Moments carousel (auto-rotating illustrations) ---------- */
+  .moments{ background:#EFE9DD; }
+  .carousel{
+    position:relative; width:100%; aspect-ratio:16/9; max-width:900px; margin:0 auto;
+    border-radius:4px; overflow:hidden; background:var(--ink);
+    box-shadow:0 18px 40px -20px rgba(11,31,46,0.35);
+  }
+  .carousel-slide{
+    position:absolute; inset:0; opacity:0; transition:opacity 1.1s var(--ease-out);
+    display:flex; align-items:flex-end;
+  }
+  .carousel-slide.active{ opacity:1; }
+  .carousel-slide svg{ width:100%; height:100%; display:block; }
+  .carousel-caption{
+    position:absolute; left:0; right:0; bottom:0; padding:22px 26px;
+    background:linear-gradient(0deg, rgba(11,31,46,0.85), transparent);
+    color:var(--paper); font-size:0.95rem; font-weight:500;
+  }
+  .carousel-dots{
+    position:absolute; right:20px; bottom:20px; display:flex; gap:8px; z-index:2;
+  }
+  .carousel-dots button{
+    width:8px; height:8px; border-radius:50%; border:none; padding:0; cursor:pointer;
+    background:rgba(247,243,236,0.4); transition:background .25s var(--ease), transform .25s var(--ease);
+  }
+  .carousel-dots button.active{ background:var(--paper); transform:scale(1.25); }
+  .carousel-dots button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){
+    .carousel-slide{ transition:none; }
+  }
+
+  .ic-ink{ fill:var(--ink); }
+  .ic-paper{ fill:var(--paper); }
+  .ic-blood{ fill:var(--blood); }
+  .ic-rose{ fill:var(--rose); }
+  .ic-gold{ fill:var(--gold); }
+
+  /* ---------- Admin area ---------- */
+  #adminView{ display:none; background:var(--paper); min-height:70vh; }
+  .admin-login-wrap{
+    max-width:380px; margin:0 auto; padding:110px 24px 60px; text-align:center;
+  }
+  .admin-login-wrap h2{ font-size:1.6rem; margin-bottom:8px; }
+  .admin-login-wrap p{ font-size:0.9rem; opacity:0.65; margin-bottom:28px; }
+  .admin-field{ text-align:left; margin-bottom:16px; }
+  .admin-field label{ display:block; font-size:0.78rem; font-weight:600; margin-bottom:6px; opacity:0.7; }
+  .admin-field input{
+    width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:3px;
+    font-family:'Inter', sans-serif; font-size:0.95rem; background:var(--paper); color:var(--ink);
+  }
+  .admin-field input:focus{ outline:2px solid var(--blood); outline-offset:1px; border-color:var(--blood); }
+  .admin-error{ color:var(--blood); font-size:0.85rem; margin-top:4px; min-height:20px; }
+  .admin-btn{
+    width:100%; padding:13px; background:var(--ink); color:var(--paper); border:none; border-radius:3px;
+    font-weight:600; font-size:0.95rem; cursor:pointer; transition:background .25s var(--ease); font-family:inherit;
+  }
+  .admin-btn:hover{ background:#132b3f; }
+  .admin-btn:disabled{ opacity:0.6; cursor:default; }
+  .admin-note{ margin-top:22px; font-size:0.78rem; opacity:0.5; line-height:1.5; }
+
+  .admin-dash{ display:none; padding:44px 24px 90px; max-width:1200px; margin:0 auto; }
+  .admin-topbar{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    margin-bottom:8px;
+  }
+  .admin-topbar h2{ font-size:1.5rem; }
+  .admin-who{ font-size:0.85rem; opacity:0.65; }
+  .admin-signout{
+    background:none; border:1px solid var(--ink); color:var(--ink); padding:8px 16px; border-radius:3px;
+    font-size:0.85rem; font-weight:600; cursor:pointer; font-family:inherit;
+  }
+  .admin-signout:hover{ background:var(--ink); color:var(--paper); }
+  .admin-toolbar{ margin:24px 0; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .admin-add-btn{
+    background:var(--blood); color:var(--paper); border:none; padding:11px 20px; border-radius:3px;
+    font-weight:600; font-size:0.9rem; cursor:pointer; font-family:inherit;
+  }
+  .admin-add-btn:hover{ background:var(--blood-dk); }
+  .admin-save-note{ font-size:0.82rem; opacity:0.55; }
+
+  /* ---------- Admin: camp photo management ---------- */
+  .admin-photo-toolbar{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:8px; }
+  .admin-upload-btn{
+    background:var(--ink); color:var(--paper); border:none; padding:11px 20px; border-radius:3px;
+    font-weight:600; font-size:0.9rem; cursor:pointer; font-family:inherit; display:inline-flex;
+    align-items:center; gap:8px;
+  }
+  .admin-upload-btn:hover{ background:#132b3f; }
+  .admin-upload-btn input[type="file"]{ display:none; }
+  .admin-photo-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:16px; margin-top:20px;
+  }
+  .admin-photo-card{
+    background:#EFE9DD; border:1px solid var(--line); border-radius:6px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .admin-photo-thumb{
+    width:100%; aspect-ratio:16/9; position:relative; background:var(--ink); overflow:hidden;
+  }
+  .admin-photo-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .admin-photo-thumb svg{ width:100%; height:100%; display:block; }
+  .admin-photo-remove{
+    position:absolute; top:6px; right:6px; width:28px; height:28px; border-radius:50%;
+    background:rgba(11,31,46,0.75); color:#fff; border:none; cursor:pointer; font-size:0.9rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .admin-photo-remove:hover{ background:var(--blood); }
+  .admin-photo-badge{
+    position:absolute; bottom:6px; left:6px; background:rgba(11,31,46,0.75); color:var(--paper);
+    font-size:0.62rem; text-transform:uppercase; letter-spacing:0.04em; padding:3px 8px; border-radius:10px;
+    font-weight:600;
+  }
+  .admin-photo-caption-input{
+    width:100%; border:none; border-top:1px solid var(--line); padding:9px 10px; font-size:0.8rem;
+    font-family:'Inter', sans-serif; background:var(--paper); color:var(--ink);
+  }
+  .admin-photo-caption-input:focus{ outline:none; background:#fff; }
+  .admin-photo-empty{ padding:30px 0; text-align:center; opacity:0.5; font-size:0.9rem; grid-column:1/-1; }
+
+  /* ---------- Admin: testimonials & events content cards ---------- */
+  .admin-content-grid{ display:grid; grid-template-columns:1fr; gap:16px; margin-top:20px; }
+  .admin-content-card{
+    background:#EFE9DD; border:1px solid var(--line); border-radius:6px; padding:18px 20px; position:relative;
+  }
+  .admin-content-card .admin-photo-remove{ top:12px; right:12px; }
+  .admin-content-row{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+  .admin-content-row:last-child{ margin-bottom:0; }
+  .admin-content-field{ flex:1; min-width:160px; }
+  .admin-content-field.narrow{ flex:0 0 160px; }
+  .admin-content-field label{ display:block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.55; font-weight:600; margin-bottom:5px; }
+  .admin-content-field input, .admin-content-field select, .admin-content-field textarea{
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:3px;
+    font-family:'Inter', sans-serif; font-size:0.86rem; background:var(--paper); color:var(--ink); resize:vertical;
+  }
+  .admin-content-field input:focus, .admin-content-field select:focus, .admin-content-field textarea:focus{
+    outline:none; border-color:var(--blood); box-shadow:0 0 0 2px rgba(179,18,44,0.1);
+  }
+  .admin-event-status-preview{
+    display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+    padding:4px 11px; border-radius:20px; margin-top:2px;
+  }
+  .admin-event-status-preview.upcoming{ background:rgba(179,18,44,0.1); color:var(--blood); }
+  .admin-event-status-preview.completed{ background:rgba(58,107,74,0.12); color:#3a6b4a; }
+  .carousel-empty{
+    display:flex; align-items:center; justify-content:center; height:100%; color:var(--paper);
+    opacity:0.6; font-size:0.95rem; padding:0 24px; text-align:center;
+  }
+
+  .admin-table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:4px; background:var(--paper); }
+  table.admin-table{ width:100%; border-collapse:collapse; min-width:920px; }
+  table.admin-table th{
+    text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em;
+    padding:12px 10px; background:#EFE9DD; opacity:0.7; white-space:nowrap; position:sticky; top:0;
+  }
+  table.admin-table td{ padding:8px 10px; border-top:1px solid var(--line); vertical-align:middle; }
+  table.admin-table input, table.admin-table select{
+    width:100%; padding:8px 9px; border:1px solid transparent; border-radius:3px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem; background:transparent; color:var(--ink);
+  }
+  table.admin-table input:hover, table.admin-table select:hover{ border-color:var(--line); }
+  table.admin-table input:focus, table.admin-table select:focus{
+    outline:none; border-color:var(--blood); background:var(--paper); box-shadow:0 0 0 2px rgba(179,18,44,0.12);
+  }
+  .admin-row-saved{ animation:row-flash 1s ease; }
+  @keyframes row-flash{ 0%{ background:rgba(58,107,74,0.18); } 100%{ background:transparent; } }
+  .admin-del-btn{
+    background:none; border:none; color:var(--blood); cursor:pointer; font-size:1.1rem; padding:6px 8px;
+    border-radius:3px; line-height:1;
+  }
+  .admin-del-btn:hover{ background:rgba(179,18,44,0.1); }
+  .admin-empty-row td{ text-align:center; opacity:0.5; padding:40px 0; font-size:0.9rem; }
+  .admin-spinner{ text-align:center; padding:60px 0; opacity:0.5; font-size:0.9rem; }
+  .admin-not-configured{ max-width:480px; margin:110px auto; text-align:center; padding:0 24px; }
+  .admin-not-configured h2{ font-size:1.4rem; margin-bottom:14px; }
+  .admin-not-configured p{ font-size:0.92rem; opacity:0.7; line-height:1.6; }
+
+  /* ---------- Admin: stat cards ---------- */
+  .admin-stats-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:28px 0 36px;
+  }
+  .admin-stat-card{
+    background:var(--paper); border:1px solid var(--line); border-bottom:4px solid var(--ink);
+    border-radius:6px; padding:20px 20px 18px;
+  }
+  .admin-stat-card.stat-navy{ border-bottom-color:var(--ink); }
+  .admin-stat-card.stat-green{ border-bottom-color:#3a6b4a; }
+  .admin-stat-card.stat-gold{ border-bottom-color:var(--gold); }
+  .admin-stat-card.stat-red{ border-bottom-color:var(--blood); }
+  .admin-stat-label{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; opacity:0.55; font-weight:600; margin-bottom:10px; }
+  .admin-stat-num{ font-family:'Fraunces', serif; font-size:2.1rem; font-weight:700; }
+  .stat-green .admin-stat-num{ color:#3a6b4a; }
+  .stat-gold .admin-stat-num{ color:var(--gold); }
+  .stat-red .admin-stat-num{ color:var(--blood); }
+  @media (max-width:820px){ .admin-stats-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  .admin-sheet-card{ background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:26px; }
+  .admin-sheet-title{ display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+  .admin-sheet-icon{ font-size:1.3rem; }
+  .admin-sheet-title h3{ font-family:'Fraunces', serif; font-size:1.35rem; font-weight:700; }
+
+  .admin-search{
+    flex:1; min-width:220px; padding:11px 16px; border:1px solid var(--line); border-radius:20px;
+    font-family:'Inter', sans-serif; font-size:0.88rem; background:var(--paper); color:var(--ink);
+  }
+  .admin-search:focus{ outline:none; border-color:var(--blood); box-shadow:0 0 0 2px rgba(179,18,44,0.1); }
+
+  .admin-group-pill{
+    display:inline-block; padding:4px 11px; border-radius:20px; font-weight:700; font-size:0.85rem;
+    background:rgba(179,18,44,0.08); color:var(--blood);
+  }
+  .admin-donor-name-bn{ display:block; font-size:0.8rem; opacity:0.55; margin-top:2px; }
+  .admin-status-available{ color:#3a6b4a; font-weight:600; font-size:0.88rem; }
+  .admin-status-resting{ color:var(--blood); font-weight:600; font-size:0.88rem; }
+  .admin-actions-cell{ display:flex; gap:8px; white-space:nowrap; }
+  .admin-icon-btn{
+    width:34px; height:34px; border-radius:5px; border:1px solid var(--line); background:var(--paper);
+    cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:0.95rem;
+    color:var(--ink); flex-shrink:0;
+  }
+  .admin-icon-btn:hover{ background:#EFE9DD; }
+  .admin-icon-btn.edit-btn:hover{ border-color:var(--ink); }
+  .admin-icon-btn.del-btn{ color:var(--blood); border-color:rgba(179,18,44,0.3); }
+  .admin-icon-btn.del-btn:hover{ background:rgba(179,18,44,0.08); }
+  .admin-icon-btn.save-btn{ color:#3a6b4a; border-color:rgba(58,107,74,0.35); }
+  .admin-icon-btn.save-btn:hover{ background:rgba(58,107,74,0.1); }
+  .admin-icon-btn.cancel-btn{ color:var(--ink); opacity:0.6; }
+  .btn-today{
+    background:#3a6b4a; color:#fff; padding:4px 10px; border-radius:4px; font-weight:800;
+    font-size:0.62rem; text-transform:uppercase; letter-spacing:0.04em; border:none; cursor:pointer;
+    font-family:'Inter', sans-serif; margin-left:8px; vertical-align:middle;
+  }
+  .btn-today:hover{ background:#2d5439; }
+  .last-donated-cell{ display:flex; align-items:center; flex-wrap:wrap; gap:2px; }
+  table.admin-table td.view-name{ font-weight:600; }
+  table.admin-table input.edit-inline, table.admin-table select.edit-inline{
+    border-color:var(--line);
+  }
+  .edit-pair{ display:flex; gap:6px; }
+  .edit-pair input{ min-width:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C12 2 5 10.2 5 15.2C5 18.96 8.13 22 12 22C15.87 22 19 18.96 19 15.2C19 10.2 12 2 12 2Z" fill="#B3122C"/>
+      </svg>
+      <div class="brand-text">
+        <span data-en="Rokter Bondhon" data-bn="রক্তের বন্ধন">Rokter Bondhon</span>
+        <small data-en="Monno Medical College" data-bn="মান্নু মেডিকেল কলেজ">Monno Medical College</small>
+      </div>
+    </div>
+    <nav class="navlinks">
+      <a href="#need" data-en="Blood Bank" data-bn="রক্তের ভাণ্ডার">Blood Bank</a>
+      <a href="#process" data-en="Donate" data-bn="রক্তদান">Donate</a>
+      <a href="#camps" data-en="Camps" data-bn="ক্যাম্প">Camps</a>
+      <a href="#committee" data-en="Committee" data-bn="কমিটি">Committee</a>
+      <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" id="btnEn" class="active" onclick="setLang('en')">EN</button>
+        <button type="button" id="btnBn" onclick="setLang('bn')">বাংলা</button>
+      </div>
+      <a href="#admin" class="admin-lock-link" aria-label="Admin login" title="Admin login">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="mainView">
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow" data-en="Est. 2019 · Manikganj, Bangladesh" data-bn="প্রতিষ্ঠা ২০১৯ · মানিকগঞ্জ, বাংলাদেশ">Est. 2019 · Manikganj, Bangladesh</span>
+    <h1 data-en-html="One pint of blood<br><em>keeps a heartbeat going.</em>" data-bn-html="রক্তের একটি ফোঁটা<br><em>বাঁচিয়ে রাখে একটি স্পন্দন।</em>">One pint of blood<br><em>keeps a heartbeat going.</em></h1>
+    <p class="hero-sub" data-en="A student-run blood donation network at Monno Medical College. We connect willing donors with patients in urgent need, run regular donation camps, and keep a live register of blood groups on call — day or night." data-bn="মান্নু মেডিকেল কলেজের শিক্ষার্থী-পরিচালিত একটি রক্তদান নেটওয়ার্ক। আমরা ইচ্ছুক রক্তদাতাদের জরুরি প্রয়োজনে থাকা রোগীদের সাথে যুক্ত করি, নিয়মিত রক্তদান ক্যাম্প আয়োজন করি, এবং দিনরাত সব রক্তের গ্রুপের একটি সচল তালিকা সংরক্ষণ করি।">A student-run blood donation network at Monno Medical College. We connect willing donors with patients in urgent need, run regular donation camps, and keep a live register of blood groups on call — day or night.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#register" data-en="Register as a donor" data-bn="রক্তদাতা হিসেবে নিবন্ধন করুন">Register as a donor</a>
+      <a class="btn btn-ghost" href="#need" data-en="Find a blood group now" data-bn="এখনই রক্তের গ্রুপ খুঁজুন">Find a blood group now</a>
+    </div>
+  </div>
+
+  <div class="ecg-strip" aria-hidden="true">
+    <svg viewBox="0 0 2280 110" preserveAspectRatio="none">
+      <line x1="0" y1="70" x2="2280" y2="70" class="ecg-baseline"/>
+      <path class="ecg-path" d="M0,70 L20,70 Q35,58 50,70 L70,70 L82,77 L96,12 L110,102 L124,70 L150,70 Q185,40 220,70 L380,70 L400,70 Q415,58 430,70 L450,70 L462,77 L476,12 L490,102 L504,70 L530,70 Q565,40 600,70 L760,70 L780,70 Q795,58 810,70 L830,70 L842,77 L856,12 L870,102 L884,70 L910,70 Q945,40 980,70 L1140,70"/>
+      <path class="ecg-path" d="M1140,70 L1160,70 Q1175,58 1190,70 L1210,70 L1222,77 L1236,12 L1250,102 L1264,70 L1290,70 Q1325,40 1360,70 L1520,70 L1540,70 Q1555,58 1570,70 L1590,70 L1602,77 L1616,12 L1630,102 L1644,70 L1670,70 Q1705,40 1740,70 L1900,70 L1920,70 Q1935,58 1950,70 L1970,70 L1982,77 L1996,12 L2010,102 L2024,70 L2050,70 Q2085,40 2120,70 L2280,70"/>
+    </svg>
+  </div>
+
+  <div class="statbar">
+    <div class="statbar-inner">
+      <div class="stat"><div class="num" data-en="1,240+" data-bn="১,২৪০+">1,240+</div><div class="lbl" data-en="Units donated to date" data-bn="এ পর্যন্ত দান করা ব্যাগ">Units donated to date</div></div>
+      <div class="stat"><div class="num" data-en="386" data-bn="৩৮৬">386</div><div class="lbl" data-en="Registered active donors" data-bn="নিবন্ধিত সক্রিয় রক্তদাতা">Registered active donors</div></div>
+      <div class="stat"><div class="num" data-en="22" data-bn="২২">22</div><div class="lbl" data-en="Camps organized since 2019" data-bn="২০১৯ থেকে আয়োজিত ক্যাম্প">Camps organized since 2019</div></div>
+      <div class="stat"><div class="num" data-en="08" data-bn="০৮">08</div><div class="lbl" data-en="Blood groups on call, 24/7" data-bn="সার্বক্ষণিক প্রস্তুত রক্তের গ্রুপ">Blood groups on call, 24/7</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="moments section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-en="Moments from our camps" data-bn="আমাদের ক্যাম্পের মুহূর্ত">Moments from our camps</span>
+      <h2 data-en="What a donation day looks like" data-bn="একটি রক্তদান দিবস যেমন দেখতে">What a donation day looks like</h2>
+      <p data-en="Illustrated scenes cycling automatically — swap these for real camp photos once you have them." data-bn="স্বয়ংক্রিয়ভাবে পরিবর্তনশীল দৃশ্যচিত্র — বাস্তব ক্যাম্পের ছবি হাতে পেলে এগুলো পরিবর্তন করে দিন।">Illustrated scenes cycling automatically — swap these for real camp photos once you have them.</p>
+    </div>
+
+    <div class="carousel reveal" id="momentsCarousel">
+      <div id="momentsSlides"></div>
+      <div class="carousel-dots" id="momentsDots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="inventory section-pad" id="need">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-en="Live register — sample data" data-bn="সচল তালিকা — নমুনা তথ্য">Live register — sample data</span>
+      <h2 data-en="Current donor availability by group" data-bn="গ্রুপ অনুযায়ী বর্তমান রক্তদাতার প্রাপ্যতা">Current donor availability by group</h2>
+      <p data-en="Figures below are illustrative placeholders for this draft. On the published site, this panel would reflect your club's real, regularly-updated donor count per blood group." data-bn="নিচের সংখ্যাগুলো এই খসড়ার জন্য উদাহরণস্বরূপ। প্রকাশিত ওয়েবসাইটে এই প্যানেলে আপনার ক্লাবের প্রকৃত, নিয়মিত হালনাগাদকৃত রক্তদাতার সংখ্যা প্রতিটি গ্রুপ অনুযায়ী দেখানো হবে।">Figures below are illustrative placeholders for this draft. On the published site, this panel would reflect your club's real, regularly-updated donor count per blood group.</p>
+    </div>
+    <div class="gauge-grid reveal">
+      <div class="gauge" data-group="op" role="button" tabindex="0" aria-label="View O+ donors" onclick="openRoster('op')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('op');}"><div class="gauge-top"><span class="gauge-group">O+</span><span class="gauge-count" id="count-op">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-op" style="width:0%"></div></div><span class="gauge-status" id="status-op"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+      <div class="gauge" data-group="om" role="button" tabindex="0" aria-label="View O− donors" onclick="openRoster('om')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('om');}"><div class="gauge-top"><span class="gauge-group">O−</span><span class="gauge-count" id="count-om">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-om" style="width:0%"></div></div><span class="gauge-status" id="status-om"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+      <div class="gauge" data-group="ap" role="button" tabindex="0" aria-label="View A+ donors" onclick="openRoster('ap')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('ap');}"><div class="gauge-top"><span class="gauge-group">A+</span><span class="gauge-count" id="count-ap">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-ap" style="width:0%"></div></div><span class="gauge-status" id="status-ap"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+      <div class="gauge" data-group="am" role="button" tabindex="0" aria-label="View A− donors" onclick="openRoster('am')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('am');}"><div class="gauge-top"><span class="gauge-group">A−</span><span class="gauge-count" id="count-am">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-am" style="width:0%"></div></div><span class="gauge-status" id="status-am"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+      <div class="gauge" data-group="bp" role="button" tabindex="0" aria-label="View B+ donors" onclick="openRoster('bp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('bp');}"><div class="gauge-top"><span class="gauge-group">B+</span><span class="gauge-count" id="count-bp">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-bp" style="width:0%"></div></div><span class="gauge-status" id="status-bp"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+      <div class="gauge" data-group="bm" role="button" tabindex="0" aria-label="View B− donors" onclick="openRoster('bm')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('bm');}"><div class="gauge-top"><span class="gauge-group">B−</span><span class="gauge-count" id="count-bm">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-bm" style="width:0%"></div></div><span class="gauge-status" id="status-bm"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+      <div class="gauge" data-group="abp" role="button" tabindex="0" aria-label="View AB+ donors" onclick="openRoster('abp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('abp');}"><div class="gauge-top"><span class="gauge-group">AB+</span><span class="gauge-count" id="count-abp">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-abp" style="width:0%"></div></div><span class="gauge-status" id="status-abp"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+      <div class="gauge" data-group="abm" role="button" tabindex="0" aria-label="View AB− donors" onclick="openRoster('abm')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoster('abm');}"><div class="gauge-top"><span class="gauge-group">AB−</span><span class="gauge-count" id="count-abm">—</span></div><div class="gauge-track"><div class="gauge-fill" id="fill-abm" style="width:0%"></div></div><span class="gauge-status" id="status-abm"></span><span class="gauge-link" data-en="View donors →" data-bn="দাতা দেখুন →">View donors →</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="process section-pad" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-en="The process" data-bn="প্রক্রিয়া">The process</span>
+      <h2 data-en="What happens when you donate" data-bn="রক্তদানের সময় কী ঘটে">What happens when you donate</h2>
+      <p data-en="Four steps, about 30 minutes total, supervised by faculty and senior students at every stage." data-bn="চারটি ধাপ, মোট প্রায় ৩০ মিনিট, প্রতিটি ধাপে শিক্ষক ও সিনিয়র শিক্ষার্থীদের তত্ত্বাবধানে।">Four steps, about 30 minutes total, supervised by faculty and senior students at every stage.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="idx" data-en="01" data-bn="০১">01</span>
+        <h3 data-en="Register &amp; screen" data-bn="নিবন্ধন ও স্ক্রিনিং">Register &amp; screen</h3>
+        <p data-en="Fill a short form covering age, weight, recent illness, and medication. A quick hemoglobin check confirms you're fit to donate." data-bn="বয়স, ওজন, সাম্প্রতিক অসুস্থতা ও ওষুধ সংক্রান্ত একটি সংক্ষিপ্ত ফর্ম পূরণ করুন। একটি দ্রুত হিমোগ্লোবিন পরীক্ষা নিশ্চিত করে আপনি রক্তদানের উপযুক্ত কিনা।">Fill a short form covering age, weight, recent illness, and medication. A quick hemoglobin check confirms you're fit to donate.</p>
+      </div>
+      <div class="step reveal">
+        <span class="idx" data-en="02" data-bn="০২">02</span>
+        <h3 data-en="Quick consultation" data-bn="সংক্ষিপ্ত পরামর্শ">Quick consultation</h3>
+        <p data-en="A volunteer physician reviews your history and answers any questions or concerns before you sit down." data-bn="বসার আগে একজন স্বেচ্ছাসেবী চিকিৎসক আপনার ইতিহাস পর্যালোচনা করেন এবং যেকোনো প্রশ্ন বা উদ্বেগের উত্তর দেন।">A volunteer physician reviews your history and answers any questions or concerns before you sit down.</p>
+      </div>
+      <div class="step reveal">
+        <span class="idx" data-en="03" data-bn="০৩">03</span>
+        <h3 data-en="Donate — ~10 min" data-bn="রক্তদান — আনুমানিক ১০ মিনিট">Donate — ~10 min</h3>
+        <p data-en="One standard unit (450ml) is drawn under sterile, single-use equipment by a trained phlebotomist." data-bn="একজন প্রশিক্ষিত ফ্লেবোটমিস্ট জীবাণুমুক্ত, একবার-ব্যবহারযোগ্য সরঞ্জামের মাধ্যমে একটি স্ট্যান্ডার্ড ব্যাগ (৪৫০ মি.লি.) রক্ত সংগ্রহ করেন।">One standard unit (450ml) is drawn under sterile, single-use equipment by a trained phlebotomist.</p>
+      </div>
+      <div class="step reveal">
+        <span class="idx" data-en="04" data-bn="০৪">04</span>
+        <h3 data-en="Rest &amp; refreshment" data-bn="বিশ্রাম ও জলখাবার">Rest &amp; refreshment</h3>
+        <p data-en="15 minutes of rest with juice and biscuits. You're free to resume normal activity the same day." data-bn="জুস ও বিস্কুটসহ ১৫ মিনিট বিশ্রাম। একই দিনে স্বাভাবিক কাজে ফিরে যেতে পারবেন।">15 minutes of rest with juice and biscuits. You're free to resume normal activity the same day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="camps">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-en="Upcoming &amp; recent" data-bn="আসন্ন ও সাম্প্রতিক">Upcoming &amp; recent</span>
+      <h2 data-en="Donation camps" data-bn="রক্তদান ক্যাম্প">Donation camps</h2>
+      <p data-en="Sample schedule for this draft — swap in your club's real camp calendar before publishing." data-bn="এই খসড়ার জন্য নমুনা সময়সূচি — প্রকাশের আগে আপনার ক্লাবের প্রকৃত ক্যাম্প ক্যালেন্ডার বসিয়ে দিন।">Sample schedule for this draft — swap in your club's real camp calendar before publishing.</p>
+    </div>
+    <div class="timeline-list reveal" id="eventsTimeline"></div>
+  </div>
+</section>
+
+<section class="testimonials section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-en="In their words" data-bn="তাদের ভাষায়">In their words</span>
+      <h2 data-en="Why donors keep coming back" data-bn="কেন দাতারা বারবার ফিরে আসেন">Why donors keep coming back</h2>
+    </div>
+    <div class="test-grid reveal" id="testimonialsGrid"></div>
+  </div>
+</section>
+
+<section class="section-pad" id="committee">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-en="Who runs this" data-bn="কারা পরিচালনা করেন">Who runs this</span>
+      <h2 data-en="Committee, 2025–26" data-bn="কমিটি, ২০২৫–২৬">Committee, 2025–26</h2>
+      <p data-en="Placeholder names below — swap in your actual committee roster." data-bn="নিচের নামগুলো নমুনা — আপনার প্রকৃত কমিটির তালিকা বসিয়ে দিন।">Placeholder names below — swap in your actual committee roster.</p>
+    </div>
+    <div class="committee-grid reveal">
+      <div class="member"><div class="member-photo">FR</div><h3 data-en="Fahim Rahman" data-bn="ফাহিম রহমান">Fahim Rahman</h3><div class="role" data-en="President" data-bn="সভাপতি">President</div></div>
+      <div class="member"><div class="member-photo">MH</div><h3 data-en="Mahin Hasan" data-bn="মাহিন হাসান">Mahin Hasan</h3><div class="role" data-en="General Secretary" data-bn="সাধারণ সম্পাদক">General Secretary</div></div>
+      <div class="member"><div class="member-photo">SA</div><h3 data-en="Sadia Afrin" data-bn="সাদিয়া আফরিন">Sadia Afrin</h3><div class="role" data-en="Camp Coordinator" data-bn="ক্যাম্প সমন্বয়ক">Camp Coordinator</div></div>
+      <div class="member"><div class="member-photo">KI</div><h3 data-en="Kamrul Islam" data-bn="কামরুল ইসলাম">Kamrul Islam</h3><div class="role" data-en="Faculty Advisor" data-bn="শিক্ষক উপদেষ্টা">Faculty Advisor</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="register">
+  <div class="cta-inner">
+    <h2 data-en="Ready to be someone's emergency call?" data-bn="কারো জরুরি ডাকে সাড়া দিতে প্রস্তুত?">Ready to be someone's emergency call?</h2>
+    <a class="btn btn-ghost" href="#" style="border-color:rgba(247,243,236,0.6);" data-en="Fill the donor registration form →" data-bn="দাতা নিবন্ধন ফর্ম পূরণ করুন →">Fill the donor registration form →</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-text" style="color:var(--paper);" data-en="Rokter Bondhon" data-bn="রক্তের বন্ধন">Rokter Bondhon</div>
+        <p data-en="The blood donation club of Monno Medical College, Manikganj. Run entirely by students, for the community around us." data-bn="মান্নু মেডিকেল কলেজ, মানিকগঞ্জের রক্তদান ক্লাব। সম্পূর্ণভাবে শিক্ষার্থীদের দ্বারা পরিচালিত, আমাদের চারপাশের সম্প্রদায়ের জন্য।">The blood donation club of Monno Medical College, Manikganj. Run entirely by students, for the community around us.</p>
+      </div>
+      <div>
+        <h4 data-en="Contact" data-bn="যোগাযোগ">Contact</h4>
+        <ul>
+          <li>rokterbondhon@example.com</li>
+          <li>+880 1XXX-XXXXXX</li>
+          <li>facebook.com/rokterbondhonmmc</li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Quick links" data-bn="দ্রুত লিংক">Quick links</h4>
+        <ul>
+          <li><a href="#need" data-en="Blood availability" data-bn="রক্তের প্রাপ্যতা">Blood availability</a></li>
+          <li><a href="#camps" data-en="Camp schedule" data-bn="ক্যাম্প সময়সূচি">Camp schedule</a></li>
+          <li><a href="#register" data-en="Register as donor" data-bn="দাতা হিসেবে নিবন্ধন">Register as donor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-en="© 2026 Rokter Bondhon, Monno Medical College. All placeholder data — draft preview only." data-bn="© ২০২৬ রক্তের বন্ধন, মান্নু মেডিকেল কলেজ। সব তথ্য নমুনা — শুধুমাত্র খসড়া প্রিভিউ।">© 2026 Rokter Bondhon, Monno Medical College. All placeholder data — draft preview only.</span>
+      <span data-en="Manikganj, Dhaka Division, Bangladesh" data-bn="মানিকগঞ্জ, ঢাকা বিভাগ, বাংলাদেশ">Manikganj, Dhaka Division, Bangladesh</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /#mainView -->
+
+<main id="donorView">
+  <div class="wrap donor-header">
+    <button type="button" class="back-link" onclick="history.back();">
+      <span aria-hidden="true">←</span>
+      <span id="backLinkText">Back to blood bank</span>
+    </button>
+    <div class="donor-title-row">
+      <div class="donor-title-left">
+        <span class="donor-group-badge" id="donorGroupBadge">O+</span>
+        <span id="donorPageTitle">Current donors</span>
+      </div>
+      <span id="donorCount">0 donors</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="donor-list" id="donorListContainer"></div>
+  </div>
+</main>
+
+<main id="adminView">
+
+  <div class="admin-dash" id="adminDash">
+    <div class="admin-topbar">
+      <h2>Admin Dashboard</h2>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button type="button" class="admin-signout" onclick="adminLogout()">Log out</button>
+      </div>
+    </div>
+
+    <div class="admin-stats-grid">
+      <div class="admin-stat-card stat-navy">
+        <div class="admin-stat-label">Total Donors</div>
+        <div class="admin-stat-num" id="statTotal">0</div>
+      </div>
+      <div class="admin-stat-card stat-green">
+        <div class="admin-stat-label">Available Now</div>
+        <div class="admin-stat-num" id="statAvailable">0</div>
+      </div>
+      <div class="admin-stat-card stat-gold">
+        <div class="admin-stat-label">On 3-Month Rest</div>
+        <div class="admin-stat-num" id="statResting">0</div>
+      </div>
+      <div class="admin-stat-card stat-red">
+        <div class="admin-stat-label">Urgent Groups</div>
+        <div class="admin-stat-num" id="statUrgent">0</div>
+      </div>
+    </div>
+
+    <div class="admin-sheet-card">
+      <div class="admin-sheet-title">
+        <span class="admin-sheet-icon">🩸</span>
+        <h3>Donor Management Sheet</h3>
+      </div>
+      <div class="admin-toolbar">
+        <button type="button" class="admin-add-btn" onclick="adminAddDonor()">+ Add New Donor</button>
+        <input type="text" id="adminSearchInput" class="admin-search" placeholder="Search by name, batch, roll or group" oninput="renderAdminTable(this.value)">
+      </div>
+      <p class="admin-save-note">Click the pencil to edit a row, the checkmark to save it.</p>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Donor Name</th>
+              <th>Group</th>
+              <th>Batch / Roll</th>
+              <th>Contact</th>
+              <th>Last Donated</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <tr class="admin-empty-row"><td colspan="7">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-sheet-card" style="margin-top:28px;">
+      <div class="admin-sheet-title">
+        <span class="admin-sheet-icon">🖼️</span>
+        <h3>Camp Photos</h3>
+      </div>
+      <p class="admin-save-note" style="margin-bottom:16px;">These photos cycle automatically on the homepage. Uploads and removals only apply to this browser tab — they aren't saved permanently or shared with other visitors.</p>
+      <div class="admin-photo-toolbar">
+        <label class="admin-upload-btn">
+          <span>📤 Upload New Photo</span>
+          <input type="file" id="adminPhotoFileInput" accept="image/png, image/jpeg" onchange="adminHandlePhotoUpload(event)">
+        </label>
+        <span class="admin-save-note" id="adminPhotoUploadStatus"></span>
+      </div>
+      <div class="admin-photo-grid" id="adminPhotoGrid"></div>
+    </div>
+
+    <div class="admin-sheet-card" style="margin-top:28px;">
+      <div class="admin-sheet-title">
+        <span class="admin-sheet-icon">💬</span>
+        <h3>"In Their Words" Testimonials</h3>
+      </div>
+      <p class="admin-save-note" style="margin-bottom:16px;">Add stories from donors or from people who received blood. Each field auto-saves as you type. Changes apply only to this browser tab.</p>
+      <div class="admin-toolbar">
+        <button type="button" class="admin-add-btn" onclick="adminAddTestimonial()">+ Add Testimonial</button>
+      </div>
+      <div class="admin-content-grid" id="adminTestimonialsGrid"></div>
+    </div>
+
+    <div class="admin-sheet-card" style="margin-top:28px;">
+      <div class="admin-sheet-title">
+        <span class="admin-sheet-icon">📅</span>
+        <h3>Events / Camps</h3>
+      </div>
+      <p class="admin-save-note" style="margin-bottom:16px;">Add a date, headline, and short description for each camp or event. "Upcoming" / "Completed" is worked out automatically from today's date — you don't set it by hand.</p>
+      <div class="admin-toolbar">
+        <button type="button" class="admin-add-btn" onclick="adminAddEvent()">+ Add Event</button>
+      </div>
+      <div class="admin-content-grid" id="adminEventsGrid"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  /* =========================================================================
+     ADMIN ACCESS — simple PIN gate (like the reference demo)
+     Change this to whatever PIN you want your admins to use.
+     Note: anyone who views this file's source can see the PIN — this is a
+     basic deterrent, not real security. Donor edits also only exist in the
+     current browser tab and are lost on refresh; nothing is saved or shared
+     between visitors.
+  ========================================================================= */
+  const ADMIN_PIN = "1234";
+  let isAdminUnlocked = false;
+  let idCounter = 1000;
+
+  let currentLang = 'en';
+  let currentGroupKey = null;
+
+  // ---- Language switching ----
+  function setLang(lang){
+    currentLang = lang;
+    document.getElementById('htmlRoot').setAttribute('lang', lang);
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    document.getElementById('btnBn').classList.toggle('active', lang === 'bn');
+
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = lang === 'bn' ? el.getAttribute('data-bn') : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('[data-en-html]').forEach(el => {
+      el.innerHTML = lang === 'bn' ? el.getAttribute('data-bn-html') : el.getAttribute('data-en-html');
+    });
+
+    document.getElementById('backLinkText').textContent = lang === 'bn' ? 'রক্তের ভাণ্ডারে ফিরুন' : 'Back to blood bank';
+
+    updateGaugesUI();
+    if (currentGroupKey) renderRoster(currentGroupKey);
+    renderCarousel();
+    renderTestimonials();
+    renderEvents();
+
+    try { localStorage.setItem('rokterBondhonLang', lang); } catch(e) {}
+  }
+
+  const groupLabels = { op:'O+', om:'O−', ap:'A+', am:'A−', bp:'B+', bm:'B−', abp:'AB+', abm:'AB−' };
+
+  // Sample donor data — seeded once, editable live from the admin panel (this browser tab only)
+  // so the public site still has something to show while set-up is in progress.
+  let donorsData = {
+    op: [
+      { nameEn:'Tanvir Ahmed', nameBn:'তানভীর আহমেদ', batch:'42nd Batch', roll:'07', phone:'01712-345678', tel:'+8801712345678', last:'2025-11-20' },
+      { nameEn:'Priya Das', nameBn:'প্রিয়া দাস', batch:'43rd Batch', roll:'15', phone:'01812-223344', tel:'+8801812223344', last:'2026-06-10' },
+      { nameEn:'Shakil Mia', nameBn:'শাকিল মিয়া', batch:'41st Batch', roll:'29', phone:'01912-556677', tel:'+8801912556677', last:'2026-01-15' }
+    ],
+    om: [
+      { nameEn:'Nusrat Jahan', nameBn:'নুসরাত জাহান', batch:'42nd Batch', roll:'33', phone:'01711-998877', tel:'+8801711998877', last:'2026-05-02' },
+      { nameEn:'Kamrul Islam', nameBn:'কামরুল ইসলাম', batch:'40th Batch', roll:'11', phone:'01611-334455', tel:'+8801611334455', last:'2025-09-18' }
+    ],
+    ap: [
+      { nameEn:'Rafiul Islam', nameBn:'রফিউল ইসলাম', batch:'Intern Doctor', roll:'05', phone:'01712-889900', tel:'+8801712889900', last:'2026-03-25' },
+      { nameEn:'Sadia Afrin', nameBn:'সাদিয়া আফরিন', batch:'43rd Batch', roll:'21', phone:'01812-112233', tel:'+8801812112233', last:'2026-06-28' }
+    ],
+    am: [
+      { nameEn:'Tania Rahman', nameBn:'তানিয়া রহমান', batch:'41st Batch', roll:'09', phone:'01611-778899', tel:'+8801611778899', last:'2026-04-30' }
+    ],
+    bp: [
+      { nameEn:'Arif Chowdhury', nameBn:'আরিফ চৌধুরী', batch:'43rd Batch', roll:'12', phone:'01711-223344', tel:'+8801711223344', last:'2026-02-18' },
+      { nameEn:'Nayeem Hossain', nameBn:'নাঈম হোসেন', batch:'41st Batch', roll:'03', phone:'01912-667722', tel:'+8801912667722', last:'2025-05-05' }
+    ],
+    bm: [
+      { nameEn:'Sabbir Ahmed', nameBn:'সাব্বির আহমেদ', batch:'Intern Doctor', roll:'14', phone:'01611-889933', tel:'+8801611889933', last:'2026-05-15' }
+    ],
+    abp: [
+      { nameEn:'Zubayer Rahman', nameBn:'জুবায়ের রহমান', batch:'42nd Batch', roll:'31', phone:'01711-556699', tel:'+8801711556699', last:'2026-01-08' }
+    ],
+    abm: [
+      { nameEn:'Hasibul Karim', nameBn:'হাসিবুল করিম', batch:'41st Batch', roll:'06', phone:'01911-334488', tel:'+8801911334488', last:'2025-07-22' },
+      { nameEn:'Meherun Nesa', nameBn:'মেহেরুন নেসা', batch:'43rd Batch', roll:'24', phone:'01611-990022', tel:'+8801611990022', last:'2026-04-10' }
+    ]
+  };
+
+  const monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const monthsBn = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+
+  function toBnDigits(str){ return String(str).replace(/[0-9]/g, d => bnDigits[d]); }
+
+  function formatDate(iso, lang){
+    const d = new Date(iso + 'T00:00:00');
+    const day = d.getDate(), month = d.getMonth(), year = d.getFullYear();
+    if (lang === 'bn') return `${toBnDigits(day)} ${monthsBn[month]}, ${toBnDigits(year)}`;
+    return `${day} ${monthsEn[month]} ${year}`;
+  }
+
+  // Not available if last donation was within the last 3 months of today
+  function isAvailable(iso){
+    if (!iso) return true;
+    const last = new Date(iso + 'T00:00:00');
+    const threshold = new Date();
+    threshold.setMonth(threshold.getMonth() - 3);
+    return last < threshold;
+  }
+
+  // Date-badge style formatter, e.g. "15 AUG 2026" — used on the events timeline
+  function formatDateBadge(iso, lang){
+    if (!iso) return lang === 'bn' ? 'তারিখ নেই' : 'No date';
+    const d = new Date(iso + 'T00:00:00');
+    const day = d.getDate(), month = d.getMonth(), year = d.getFullYear();
+    if (lang === 'bn') return `${toBnDigits(day)} ${monthsBn[month]} ${toBnDigits(year)}`;
+    return `${day} ${monthsEn[month].toUpperCase()} ${year}`;
+  }
+
+  function isEventUpcoming(iso){
+    if (!iso) return false;
+    const eventDate = new Date(iso + 'T00:00:00');
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return eventDate >= today;
+  }
+
+  let contentIdCounter = 1;
+
+  // ---- Testimonials data (seeded; editable live from the admin panel) ----
+  let testimonials = [
+    { id:'t' + (contentIdCounter++), kind:'donor',
+      quoteEn:"I got a call at 2am for a road accident patient needing O-negative. Ten of us showed up before sunrise.",
+      quoteBn:'রাত ২টায় একটি ফোন পেলাম, সড়ক দুর্ঘটনার রোগীর ও-নেগেটিভ রক্ত দরকার। সূর্যোদয়ের আগেই আমাদের দশজন হাজির হয়ে গেলাম।',
+      nameEn:'Tanvir Ahmed', nameBn:'তানভীর আহমেদ',
+      introEn:'3rd year, MBBS · Donor since 2023', introBn:'৩য় বর্ষ, এমবিবিএস · দাতা ২০২৩ থেকে' },
+    { id:'t' + (contentIdCounter++), kind:'donor',
+      quoteEn:"The screening is thorough but quick. I've never felt unsafe, and the tea afterward is genuinely good.",
+      quoteBn:'স্ক্রিনিং যথাযথ কিন্তু দ্রুত। কখনো অনিরাপদ মনে হয়নি, আর পরে যে চা দেওয়া হয় তা সত্যিই ভালো।',
+      nameEn:'Nusrat Jahan', nameBn:'নুসরাত জাহান',
+      introEn:'2nd year, MBBS · Donor since 2024', introBn:'২য় বর্ষ, এমবিবিএস · দাতা ২০২৪ থেকে' },
+    { id:'t' + (contentIdCounter++), kind:'receiver',
+      quoteEn:"My father needed six units after his surgery. This club found every one of them within a day. We didn't know how to thank them.",
+      quoteBn:'অস্ত্রোপচারের পর আমার বাবার ছয় ব্যাগ রক্ত দরকার ছিল। এই ক্লাব একদিনের মধ্যেই সব জোগাড় করে দিয়েছিল। কীভাবে ধন্যবাদ জানাবো বুঝে উঠতে পারিনি।',
+      nameEn:"Patient's daughter", nameBn:'একজন রোগীর মেয়ে',
+      introEn:'Family of a recipient, Manikganj Sadar Hospital', introBn:'একজন গ্রহীতার পরিবার, মানিকগঞ্জ সদর হাসপাতাল' }
+  ];
+
+  // ---- Events / camps data (seeded; editable live from the admin panel) ----
+  let events = [
+    { id:'e' + (contentIdCounter++), date:'2026-08-15',
+      titleEn:'Independence Week Blood Drive', titleBn:'স্বাধীনতা সপ্তাহ রক্তদান কর্মসূচি',
+      descEn:'Main auditorium, Monno Medical College. Open to students, staff, and local residents. Target: 120 units.',
+      descBn:'মান্নু মেডিকেল কলেজের মূল মিলনায়তন। শিক্ষার্থী, কর্মচারী ও স্থানীয় বাসিন্দাদের জন্য উন্মুক্ত। লক্ষ্যমাত্রা: ১২০ ব্যাগ।' },
+    { id:'e' + (contentIdCounter++), date:'2026-06-02',
+      titleEn:'Emergency Camp — Dengue Season Response', titleBn:'জরুরি ক্যাম্প — ডেঙ্গু মৌসুম প্রতিক্রিয়া',
+      descEn:"Organized on short notice with the college's Medicine department amid a local rise in platelet demand.",
+      descBn:'স্থানীয়ভাবে প্লেটলেটের চাহিদা বৃদ্ধির মধ্যে কলেজের মেডিসিন বিভাগের সাথে স্বল্প সময়ের নোটিশে আয়োজিত।' },
+    { id:'e' + (contentIdCounter++), date:'2026-02-21',
+      titleEn:"Language Martyrs' Day Camp", titleBn:'ভাষা শহীদ দিবস ক্যাম্প',
+      descEn:'Held alongside the college\'s Ekushey observance. 96 units collected, a club record at the time.',
+      descBn:'কলেজের একুশে অনুষ্ঠানের পাশাপাশি আয়োজিত। ৯৬ ব্যাগ সংগ্রহ, তৎকালীন ক্লাব রেকর্ড।' },
+    { id:'e' + (contentIdCounter++), date:'2025-12-10',
+      titleEn:'Winter Camp with Manikganj Red Crescent', titleBn:'মানিকগঞ্জ রেড ক্রিসেন্টের সাথে শীতকালীন ক্যাম্প',
+      descEn:'Joint camp held at the district Red Crescent office, open to the general public.',
+      descBn:'জেলা রেড ক্রিসেন্ট কার্যালয়ে যৌথভাবে আয়োজিত, সাধারণ জনগণের জন্য উন্মুক্ত।' }
+  ];
+
+  // Turns a plain local number into a dialable international tel: link (Bangladesh default)
+  function phoneToTel(phone){
+    const digits = String(phone || '').replace(/[^0-9+]/g, '');
+    if (digits.startsWith('+')) return digits;
+    if (digits.startsWith('0')) return '+880' + digits.slice(1);
+    return '+880' + digits;
+  }
+
+  function computeStatus(count){
+    if (count < 15) return { en:'Critical need', bn:'জরুরি প্রয়োজন', cls:'status-critical' };
+    if (count < 35) return { en:'Running low', bn:'কমে যাচ্ছে', cls:'status-low' };
+    return { en:'Well stocked', bn:'পর্যাপ্ত মজুদ', cls:'status-ok' };
+  }
+
+  function updateGaugesUI(){
+    Object.keys(groupLabels).forEach(key => {
+      const arr = donorsData[key] || [];
+      const count = arr.length;
+      const countEl = document.getElementById('count-' + key);
+      const fillEl = document.getElementById('fill-' + key);
+      const statusEl = document.getElementById('status-' + key);
+      if (!countEl) return;
+      countEl.textContent = currentLang === 'bn' ? `${toBnDigits(count)} জন দাতা` : `${count} donor${count === 1 ? '' : 's'}`;
+      fillEl.style.width = Math.max(4, Math.min(100, Math.round((count / 80) * 100))) + '%';
+      const st = computeStatus(count);
+      statusEl.textContent = currentLang === 'bn' ? st.bn : st.en;
+      statusEl.className = 'gauge-status ' + st.cls;
+    });
+  }
+
+  const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1v3.6c0 .6-.4 1-1 1C10.6 21.2 2.8 13.4 2.8 3.9c0-.6.4-1 1-1H7.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function openRoster(key){
+    location.hash = 'donors-' + key;
+  }
+
+  function renderRoster(key){
+    currentGroupKey = key;
+    const lang = currentLang;
+    const list = donorsData[key] || [];
+
+    document.getElementById('donorGroupBadge').textContent = groupLabels[key];
+    document.getElementById('donorPageTitle').textContent = lang === 'bn' ? 'বর্তমান রক্তদাতাগণ' : 'Current donors';
+    document.getElementById('donorCount').textContent = lang === 'bn'
+      ? `${toBnDigits(list.length)} জন দাতা`
+      : `${list.length} donor${list.length === 1 ? '' : 's'}`;
+
+    const batchLbl  = lang === 'bn' ? 'ব্যাচ ও রোল' : 'Batch & roll';
+    const phoneLbl  = lang === 'bn' ? 'যোগাযোগ' : 'Contact';
+    const lastLbl   = lang === 'bn' ? 'সর্বশেষ রক্তদান' : 'Last donated';
+    const availTxt  = lang === 'bn' ? 'এখন উপলব্ধ' : 'Available now';
+    const unavailTxt = lang === 'bn' ? 'উপলব্ধ নয় — গত ৩ মাসে দিয়েছেন' : 'Not available — donated in last 3 months';
+    const emptyTxt  = lang === 'bn' ? 'এই গ্রুপে এখনও কোনো দাতা নিবন্ধিত নেই।' : 'No donors registered for this group yet.';
+
+    if (list.length === 0){
+      document.getElementById('donorListContainer').innerHTML = `<div class="donor-empty">${emptyTxt}</div>`;
+      return;
+    }
+
+    document.getElementById('donorListContainer').innerHTML = list.map(d => {
+      const available = isAvailable(d.last);
+      const name = (lang === 'bn' && d.nameBn) ? d.nameBn : d.nameEn;
+      const roll = lang === 'bn' ? toBnDigits(d.roll || '') : (d.roll || '');
+      const rollWord = lang === 'bn' ? 'রোল' : 'Roll';
+      const lastDate = d.last ? formatDate(d.last, lang) : (lang === 'bn' ? 'জানা নেই' : 'Not on record');
+      const badge = available
+        ? `<span class="badge-available">${availTxt}</span>`
+        : `<span class="badge-unavailable">${unavailTxt}</span>`;
+      return `
+        <div class="donor-card">
+          <div class="donor-card-top">
+            <span class="donor-name">${name}</span>
+            ${badge}
+          </div>
+          <div class="donor-fields">
+            <div>
+              <div class="field-label">${batchLbl}</div>
+              <div class="field-value">${d.batch || ''} · ${rollWord} ${roll}</div>
+            </div>
+            <div>
+              <div class="field-label">${phoneLbl}</div>
+              <div class="field-value"><a class="donor-phone" href="tel:${d.tel || phoneToTel(d.phone)}">${phoneIcon}${d.phone || ''}</a></div>
+            </div>
+            <div>
+              <div class="field-label">${lastLbl}</div>
+              <div class="field-value">${lastDate}</div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ---- Testimonials: homepage rendering ----
+  function renderTestimonials(){
+    const grid = document.getElementById('testimonialsGrid');
+    if (!grid) return;
+    const lang = currentLang;
+    if (testimonials.length === 0){
+      grid.innerHTML = `<div class="donor-empty">${lang === 'bn' ? 'এখনও কোনো মতামত যোগ করা হয়নি।' : 'No stories added yet.'}</div>`;
+      return;
+    }
+    const kindLabel = (k) => {
+      if (lang === 'bn') return k === 'receiver' ? 'গ্রহীতা' : 'দাতা';
+      return k === 'receiver' ? 'Receiver' : 'Donor';
+    };
+    grid.innerHTML = testimonials.map(t => {
+      const quote = (lang === 'bn' && t.quoteBn) ? t.quoteBn : t.quoteEn;
+      const name = (lang === 'bn' && t.nameBn) ? t.nameBn : t.nameEn;
+      const intro = (lang === 'bn' && t.introBn) ? t.introBn : t.introEn;
+      return `
+        <div class="test-card">
+          <span class="test-kind-badge kind-${t.kind}">${kindLabel(t.kind)}</span>
+          <p class="test-quote">"${(quote || '').replace(/^"|"$/g, '')}"</p>
+          <div class="test-name">${name || ''}</div>
+          <div class="test-role">${intro || ''}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderAdminTestimonials(){
+    const grid = document.getElementById('adminTestimonialsGrid');
+    if (!grid) return;
+    if (testimonials.length === 0){
+      grid.innerHTML = '<div class="admin-photo-empty">No testimonials yet — click "+ Add Testimonial" above.</div>';
+      return;
+    }
+    grid.innerHTML = testimonials.map(t => `
+      <div class="admin-content-card">
+        <button type="button" class="admin-photo-remove" title="Remove" onclick="adminRemoveTestimonial('${t.id}')">✕</button>
+        <div class="admin-content-row">
+          <div class="admin-content-field narrow">
+            <label>Type</label>
+            <select onchange="adminUpdateTestimonialField('${t.id}','kind',this.value)">
+              <option value="donor" ${t.kind === 'donor' ? 'selected' : ''}>Donor</option>
+              <option value="receiver" ${t.kind === 'receiver' ? 'selected' : ''}>Receiver</option>
+            </select>
+          </div>
+          <div class="admin-content-field">
+            <label>Name</label>
+            <input type="text" value="${(t.nameEn || '').replace(/"/g, '&quot;')}" placeholder="Name" onblur="adminUpdateTestimonialField('${t.id}','nameEn',this.value)">
+          </div>
+          <div class="admin-content-field">
+            <label>Name (Bangla, optional)</label>
+            <input type="text" value="${(t.nameBn || '').replace(/"/g, '&quot;')}" placeholder="নাম" onblur="adminUpdateTestimonialField('${t.id}','nameBn',this.value)">
+          </div>
+        </div>
+        <div class="admin-content-row">
+          <div class="admin-content-field">
+            <label>Intro / role (e.g. "3rd year, MBBS · Donor since 2023")</label>
+            <input type="text" value="${(t.introEn || '').replace(/"/g, '&quot;')}" placeholder="Intro" onblur="adminUpdateTestimonialField('${t.id}','introEn',this.value)">
+          </div>
+          <div class="admin-content-field">
+            <label>Intro (Bangla, optional)</label>
+            <input type="text" value="${(t.introBn || '').replace(/"/g, '&quot;')}" placeholder="পরিচিতি" onblur="adminUpdateTestimonialField('${t.id}','introBn',this.value)">
+          </div>
+        </div>
+        <div class="admin-content-row">
+          <div class="admin-content-field">
+            <label>Quote</label>
+            <textarea rows="2" placeholder="What they said" onblur="adminUpdateTestimonialField('${t.id}','quoteEn',this.value)">${t.quoteEn || ''}</textarea>
+          </div>
+          <div class="admin-content-field">
+            <label>Quote (Bangla, optional)</label>
+            <textarea rows="2" placeholder="তাদের কথায়" onblur="adminUpdateTestimonialField('${t.id}','quoteBn',this.value)">${t.quoteBn || ''}</textarea>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function adminAddTestimonial(){
+    testimonials.push({ id:'t' + (contentIdCounter++), kind:'donor', quoteEn:'', quoteBn:'', nameEn:'', nameBn:'', introEn:'', introBn:'' });
+    renderAdminTestimonials();
+    renderTestimonials();
+  }
+
+  function adminUpdateTestimonialField(id, field, value){
+    const t = testimonials.find(x => x.id === id);
+    if (!t) return;
+    t[field] = value;
+    renderTestimonials();
+  }
+
+  function adminRemoveTestimonial(id){
+    if (!confirm('Remove this testimonial from the homepage?')) return;
+    testimonials = testimonials.filter(t => t.id !== id);
+    renderAdminTestimonials();
+    renderTestimonials();
+  }
+
+  // ---- Events / camps: homepage rendering ----
+  function renderEvents(){
+    const container = document.getElementById('eventsTimeline');
+    if (!container) return;
+    const lang = currentLang;
+    if (events.length === 0){
+      container.innerHTML = `<div class="donor-empty">${lang === 'bn' ? 'এখনও কোনো ইভেন্ট যোগ করা হয়নি।' : 'No events added yet.'}</div>`;
+      return;
+    }
+    const sorted = [...events].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    container.innerHTML = sorted.map(e => {
+      const title = (lang === 'bn' && e.titleBn) ? e.titleBn : e.titleEn;
+      const desc = (lang === 'bn' && e.descBn) ? e.descBn : e.descEn;
+      const upcoming = isEventUpcoming(e.date);
+      const tagText = lang === 'bn' ? (upcoming ? 'আসন্ন' : 'সম্পন্ন') : (upcoming ? 'Upcoming' : 'Completed');
+      return `
+        <div class="tl-item">
+          <span class="tl-date">${formatDateBadge(e.date, lang)}</span>
+          <h3>${title || ''}</h3>
+          <p>${desc || ''}</p>
+          <span class="tl-tag">${tagText}</span>
+        </div>`;
+    }).join('');
+  }
+
+  function renderAdminEvents(){
+    const grid = document.getElementById('adminEventsGrid');
+    if (!grid) return;
+    if (events.length === 0){
+      grid.innerHTML = '<div class="admin-photo-empty">No events yet — click "+ Add Event" above.</div>';
+      return;
+    }
+    const sorted = [...events].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    grid.innerHTML = sorted.map(e => {
+      const upcoming = isEventUpcoming(e.date);
+      return `
+      <div class="admin-content-card">
+        <button type="button" class="admin-photo-remove" title="Remove" onclick="adminRemoveEvent('${e.id}')">✕</button>
+        <div class="admin-content-row">
+          <div class="admin-content-field narrow">
+            <label>Date</label>
+            <input type="date" value="${e.date || ''}" onblur="adminUpdateEventField('${e.id}','date',this.value)" onchange="adminUpdateEventField('${e.id}','date',this.value)">
+            <span class="admin-event-status-preview ${upcoming ? 'upcoming' : 'completed'}">${upcoming ? 'Upcoming' : 'Completed'}</span>
+          </div>
+          <div class="admin-content-field">
+            <label>Headline</label>
+            <input type="text" value="${(e.titleEn || '').replace(/"/g, '&quot;')}" placeholder="Event headline" onblur="adminUpdateEventField('${e.id}','titleEn',this.value)">
+          </div>
+          <div class="admin-content-field">
+            <label>Headline (Bangla, optional)</label>
+            <input type="text" value="${(e.titleBn || '').replace(/"/g, '&quot;')}" placeholder="শিরোনাম" onblur="adminUpdateEventField('${e.id}','titleBn',this.value)">
+          </div>
+        </div>
+        <div class="admin-content-row">
+          <div class="admin-content-field">
+            <label>Description</label>
+            <textarea rows="2" placeholder="Short description" onblur="adminUpdateEventField('${e.id}','descEn',this.value)">${e.descEn || ''}</textarea>
+          </div>
+          <div class="admin-content-field">
+            <label>Description (Bangla, optional)</label>
+            <textarea rows="2" placeholder="সংক্ষিপ্ত বিবরণ" onblur="adminUpdateEventField('${e.id}','descBn',this.value)">${e.descBn || ''}</textarea>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function adminAddEvent(){
+    const today = new Date().toISOString().split('T')[0];
+    events.push({ id:'e' + (contentIdCounter++), date: today, titleEn:'', titleBn:'', descEn:'', descBn:'' });
+    renderAdminEvents();
+    renderEvents();
+  }
+
+  function adminUpdateEventField(id, field, value){
+    const e = events.find(x => x.id === id);
+    if (!e) return;
+    e[field] = value;
+    renderAdminEvents();
+    renderEvents();
+  }
+
+  function adminRemoveEvent(id){
+    if (!confirm('Remove this event from the homepage?')) return;
+    events = events.filter(e => e.id !== id);
+    renderAdminEvents();
+    renderEvents();
+  }
+
+
+  function initDonorData(){
+    Object.keys(donorsData).forEach(key => {
+      donorsData[key].forEach(d => { if (!d.id) d.id = 'd' + (idCounter++); });
+    });
+    updateGaugesUI();
+  }
+
+  // ---- Admin: PIN gate (actual gating happens in router() below) ----
+  function adminLogout(){
+    isAdminUnlocked = false;
+    location.hash = '';
+  }
+
+  // ---- Admin: spreadsheet-style donor table ----
+  function allDonorsFlat(){
+    const rows = [];
+    Object.keys(donorsData).forEach(key => {
+      (donorsData[key] || []).forEach(d => rows.push(Object.assign({ group: key }, d)));
+    });
+    return rows;
+  }
+
+  let editingRowId = null;
+  let lastSearchTerm = '';
+
+  function updateAdminStats(){
+    const rows = allDonorsFlat();
+    const total = rows.length;
+    const available = rows.filter(d => isAvailable(d.last)).length;
+    const resting = total - available;
+    const urgent = Object.keys(groupLabels).filter(k => (donorsData[k] || []).length < 15).length;
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statAvailable').textContent = available;
+    document.getElementById('statResting').textContent = resting;
+    document.getElementById('statUrgent').textContent = String(urgent).padStart(2, '0');
+  }
+
+  function matchesSearch(d, term){
+    if (!term) return true;
+    const t = term.toLowerCase();
+    return [d.nameEn, d.nameBn, d.batch, d.roll, groupLabels[d.group], d.phone]
+      .some(v => (v || '').toString().toLowerCase().includes(t));
+  }
+
+  function renderAdminTable(searchTerm){
+    if (typeof searchTerm === 'string') lastSearchTerm = searchTerm;
+    updateAdminStats();
+
+    const rows = allDonorsFlat().filter(d => matchesSearch(d, lastSearchTerm));
+    const body = document.getElementById('adminTableBody');
+
+    if (rows.length === 0){
+      body.innerHTML = `<tr class="admin-empty-row"><td colspan="7">${
+        lastSearchTerm ? 'No donors match your search.' : 'No donors yet — click "+ Add New Donor" to create the first entry.'
+      }</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = rows.map(d => d.id === editingRowId ? editRowHtml(d) : viewRowHtml(d)).join('');
+  }
+
+  function viewRowHtml(d){
+    const available = isAvailable(d.last);
+    const lastText = d.last ? formatDate(d.last, 'en') : '—';
+    const statusHtml = available
+      ? '<span class="admin-status-available">Available</span>'
+      : '<span class="admin-status-resting">On rest</span>';
+    return `
+      <tr data-id="${d.id}">
+        <td class="view-name">${d.nameEn || '(unnamed)'}${d.nameBn ? `<span class="admin-donor-name-bn">${d.nameBn}</span>` : ''}</td>
+        <td><span class="admin-group-pill">${groupLabels[d.group] || d.group}</span></td>
+        <td>${d.batch || '—'} / ${d.roll || '—'}</td>
+        <td>${d.phone || '—'}</td>
+        <td><div class="last-donated-cell">${lastText}<button type="button" class="btn-today" title="Mark as donated today" onclick="adminQuickToday('${d.id}')">Today</button></div></td>
+        <td>${statusHtml}</td>
+        <td>
+          <div class="admin-actions-cell">
+            <button type="button" class="admin-icon-btn edit-btn" title="Edit" onclick="adminEditRow('${d.id}')">✎</button>
+            <button type="button" class="admin-icon-btn del-btn" title="Delete" onclick="adminDeleteDonor('${d.id}','${(d.nameEn || 'this donor').replace(/'/g, '')}')">🗑</button>
+          </div>
+        </td>
+      </tr>`;
+  }
+
+  function editRowHtml(d){
+    const groupOpts = Object.keys(groupLabels).map(k => `<option value="${k}" ${k === d.group ? 'selected' : ''}>${groupLabels[k]}</option>`).join('');
+    return `
+      <tr data-id="${d.id}">
+        <td>
+          <input class="edit-inline" type="text" id="edit-nameEn-${d.id}" value="${d.nameEn || ''}" placeholder="Name (English)">
+          <input class="edit-inline" type="text" id="edit-nameBn-${d.id}" value="${d.nameBn || ''}" placeholder="নাম (ঐচ্ছিক)" style="margin-top:5px;">
+        </td>
+        <td><select class="edit-inline" id="edit-group-${d.id}">${groupOpts}</select></td>
+        <td>
+          <div class="edit-pair">
+            <input class="edit-inline" type="text" id="edit-batch-${d.id}" value="${d.batch || ''}" placeholder="Batch">
+            <input class="edit-inline" type="text" id="edit-roll-${d.id}" value="${d.roll || ''}" placeholder="Roll">
+          </div>
+        </td>
+        <td><input class="edit-inline" type="text" id="edit-phone-${d.id}" value="${d.phone || ''}" placeholder="01XXXXXXXXX"></td>
+        <td><input class="edit-inline" type="date" id="edit-last-${d.id}" value="${d.last || ''}"><button type="button" class="btn-today" style="margin-left:6px;margin-top:5px;" onclick="document.getElementById('edit-last-${d.id}').valueAsDate = new Date();">Today</button></td>
+        <td style="opacity:0.5;font-size:0.8rem;">auto</td>
+        <td>
+          <div class="admin-actions-cell">
+            <button type="button" class="admin-icon-btn save-btn" title="Save" onclick="adminSaveRow('${d.id}')">✓</button>
+            <button type="button" class="admin-icon-btn cancel-btn" title="Cancel" onclick="adminCancelEdit()">✕</button>
+          </div>
+        </td>
+      </tr>`;
+  }
+
+  function adminEditRow(id){
+    editingRowId = id;
+    renderAdminTable();
+  }
+
+  function adminCancelEdit(){
+    editingRowId = null;
+    renderAdminTable();
+  }
+
+  function adminSaveRow(id){
+    const get = f => document.getElementById(`edit-${f}-${id}`).value.trim();
+    const newGroup = get('group');
+
+    // Find the donor wherever it currently lives, and remove it from that group's array
+    let donor = null;
+    Object.keys(donorsData).forEach(g => {
+      const idx = donorsData[g].findIndex(d => d.id === id);
+      if (idx > -1){ donor = donorsData[g][idx]; donorsData[g].splice(idx, 1); }
+    });
+    if (!donor) donor = { id };
+
+    donor.nameEn = get('nameEn');
+    donor.nameBn = get('nameBn');
+    donor.batch = get('batch');
+    donor.roll = get('roll');
+    donor.phone = get('phone');
+    donor.tel = phoneToTel(get('phone'));
+    donor.last = get('last');
+
+    donorsData[newGroup].push(donor);
+    editingRowId = null;
+    updateGaugesUI();
+    if (currentGroupKey) renderRoster(currentGroupKey);
+    renderAdminTable();
+  }
+
+  function adminAddDonor(){
+    const id = 'd' + (idCounter++);
+    donorsData.op.push({ id, nameEn:'', nameBn:'', batch:'', roll:'', phone:'', tel:'', last:'' });
+    editingRowId = id;
+    updateGaugesUI();
+    renderAdminTable();
+  }
+
+  function adminQuickToday(id){
+    const today = new Date().toISOString().split('T')[0];
+    Object.keys(donorsData).forEach(g => {
+      const d = donorsData[g].find(x => x.id === id);
+      if (d) d.last = today;
+    });
+    updateGaugesUI();
+    if (currentGroupKey) renderRoster(currentGroupKey);
+    renderAdminTable();
+  }
+
+  function adminDeleteDonor(id, name){
+    if (!confirm(`Remove ${name} from the donor list? This can't be undone.`)) return;
+    if (editingRowId === id) editingRowId = null;
+    Object.keys(donorsData).forEach(g => {
+      donorsData[g] = donorsData[g].filter(d => d.id !== id);
+    });
+    updateGaugesUI();
+    if (currentGroupKey) renderRoster(currentGroupKey);
+    renderAdminTable();
+  }
+
+  // ---- Router: hash "#donors-XX" shows roster, "#admin" shows admin area (PIN-gated), anything else = main site ----
+  function router(){
+    const hash = location.hash.replace('#', '');
+    if (hash.startsWith('donors-')){
+      const key = hash.replace('donors-', '');
+      if (!groupLabels[key]) { location.hash = ''; return; }
+      document.getElementById('mainView').style.display = 'none';
+      document.getElementById('donorView').style.display = 'block';
+      document.getElementById('adminView').style.display = 'none';
+      renderRoster(key);
+      window.scrollTo(0, 0);
+    } else if (hash === 'admin'){
+      if (!isAdminUnlocked){
+        const entered = prompt('Enter admin PIN:');
+        if (entered === ADMIN_PIN){ isAdminUnlocked = true; }
+        else { if (entered !== null) alert('Incorrect PIN.'); location.hash = ''; return; }
+      }
+      currentGroupKey = null;
+      document.getElementById('mainView').style.display = 'none';
+      document.getElementById('donorView').style.display = 'none';
+      document.getElementById('adminView').style.display = 'block';
+      document.getElementById('adminDash').style.display = 'block';
+      renderAdminTable();
+      renderAdminPhotos();
+      renderAdminTestimonials();
+      renderAdminEvents();
+      window.scrollTo(0, 0);
+    } else {
+      currentGroupKey = null;
+      document.getElementById('donorView').style.display = 'none';
+      document.getElementById('adminView').style.display = 'none';
+      document.getElementById('mainView').style.display = 'block';
+      if (hash){
+        const el = document.getElementById(hash);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 0);
+      }
+    }
+  }
+  window.addEventListener('hashchange', router);
+
+  // ---- Moments carousel: data-driven so admin can add/remove photos live ----
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let slideIndex = 0;
+  let carouselTimer = null;
+
+  const ILLUS_DONATION = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" class="ic-ink"/><line x1="0" y1="380" x2="800" y2="380" stroke="rgba(247,243,236,0.08)" stroke-width="2"/><rect x="150" y="200" width="180" height="180" rx="16" class="ic-rose" opacity="0.85"/><rect x="185" y="178" width="110" height="140" rx="30" class="ic-paper"/><circle cx="240" cy="148" r="42" class="ic-paper"/><rect x="295" y="238" width="120" height="26" rx="13" class="ic-paper"/><line x1="415" y1="251" x2="510" y2="251" stroke="var(--blood)" stroke-width="4" stroke-linecap="round"/><line x1="510" y1="120" x2="510" y2="380" stroke="rgba(247,243,236,0.2)" stroke-width="4"/><line x1="472" y1="128" x2="548" y2="128" stroke="rgba(247,243,236,0.2)" stroke-width="4"/><path d="M486,138 q24,-20 48,0 v66 q-24,24 -48,0 Z" class="ic-blood"/><circle cx="630" cy="158" r="36" class="ic-rose"/><rect x="585" y="194" width="90" height="150" rx="26" class="ic-rose"/></svg>`;
+  const ILLUS_CAMP = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" class="ic-ink"/><path d="M100,140 L400,60 L700,140 Z" class="ic-blood"/><rect x="120" y="138" width="560" height="14" class="ic-blood" opacity="0.7"/><rect x="140" y="150" width="10" height="200" fill="rgba(247,243,236,0.15)"/><rect x="650" y="150" width="10" height="200" fill="rgba(247,243,236,0.15)"/><rect x="260" y="330" width="280" height="20" rx="6" class="ic-rose"/><rect x="290" y="350" width="20" height="60" class="ic-rose" opacity="0.6"/><rect x="490" y="350" width="20" height="60" class="ic-rose" opacity="0.6"/><circle cx="400" cy="290" r="30" class="ic-paper"/><rect x="365" y="320" width="70" height="60" rx="20" class="ic-paper"/><circle cx="150" cy="300" r="22" class="ic-rose"/><rect x="128" y="322" width="44" height="70" rx="16" class="ic-rose"/><circle cx="210" cy="305" r="20" class="ic-paper" opacity="0.7"/><rect x="190" y="325" width="40" height="65" rx="15" class="ic-paper" opacity="0.7"/></svg>`;
+  const ILLUS_DROP = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" class="ic-ink"/><path d="M400,90 C440,150 470,190 470,230 a70,70 0 1,1 -140,0 C330,190 360,150 400,90 Z" class="ic-blood"/><path d="M250,360 q150,60 300,0 q10,40 -30,55 q-120,35 -240,0 q-40,-15 -30,-55 Z" class="ic-rose"/></svg>`;
+  const ILLUS_CELEBRATE = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" class="ic-ink"/><circle cx="120" cy="90" r="6" class="ic-gold"/><circle cx="680" cy="70" r="5" class="ic-rose"/><circle cx="600" cy="140" r="4" class="ic-blood"/><circle cx="200" cy="150" r="4" class="ic-gold"/><circle cx="300" cy="220" r="34" class="ic-rose"/><rect x="266" y="256" width="68" height="120" rx="24" class="ic-rose"/><line x1="270" y1="270" x2="230" y2="220" stroke="var(--rose)" stroke-width="16" stroke-linecap="round"/><circle cx="400" cy="200" r="38" class="ic-paper"/><rect x="362" y="240" width="76" height="140" rx="26" class="ic-paper"/><line x1="438" y1="255" x2="480" y2="200" stroke="var(--paper)" stroke-width="18" stroke-linecap="round"/><line x1="362" y1="255" x2="320" y2="200" stroke="var(--paper)" stroke-width="18" stroke-linecap="round"/><circle cx="500" cy="222" r="34" class="ic-rose"/><rect x="466" y="258" width="68" height="118" rx="24" class="ic-rose"/><line x1="530" y1="270" x2="570" y2="220" stroke="var(--rose)" stroke-width="16" stroke-linecap="round"/></svg>`;
+
+  let carouselSlides = [
+    { id:'default1', kind:'illustration', svg: ILLUS_DONATION, captionEn:'A donation in progress at our last camp', captionBn:'আমাদের গত ক্যাম্পে চলছে রক্তদান' },
+    { id:'default2', kind:'illustration', svg: ILLUS_CAMP, captionEn:'Registration line at a college blood camp', captionBn:'কলেজ রক্তদান ক্যাম্পে নিবন্ধনের সারি' },
+    { id:'default3', kind:'illustration', svg: ILLUS_DROP, captionEn:'Every drop reaches someone who needs it', captionBn:'প্রতিটি ফোঁটা পৌঁছায় যার প্রয়োজন তার কাছে' },
+    { id:'default4', kind:'illustration', svg: ILLUS_CELEBRATE, captionEn:'Volunteers celebrating another successful drive', captionBn:'স্বেচ্ছাসেবকরা উদযাপন করছেন আরেকটি সফল কর্মসূচি' }
+  ];
+
+  function renderCarousel(){
+    const slidesEl = document.getElementById('momentsSlides');
+    const dotsEl = document.getElementById('momentsDots');
+    if (!slidesEl) return;
+
+    if (carouselSlides.length === 0){
+      slidesEl.innerHTML = '<div class="carousel-slide active"><div class="carousel-empty">'
+        + (currentLang === 'bn' ? 'এখনও কোনো ছবি যোগ করা হয়নি।' : 'No camp photos added yet.') + '</div></div>';
+      dotsEl.innerHTML = '';
+      return;
+    }
+    if (slideIndex >= carouselSlides.length) slideIndex = 0;
+
+    slidesEl.innerHTML = carouselSlides.map((s, i) => {
+      const caption = currentLang === 'bn' ? (s.captionBn || s.captionEn || '') : (s.captionEn || '');
+      const media = s.kind === 'photo'
+        ? `<img src="${s.dataUrl}" alt="">`
+        : s.svg;
+      return `<div class="carousel-slide${i === slideIndex ? ' active' : ''}">${media}${caption ? `<div class="carousel-caption">${caption}</div>` : ''}</div>`;
+    }).join('');
+
+    dotsEl.innerHTML = carouselSlides.map((s, i) =>
+      `<button type="button" class="${i === slideIndex ? 'active' : ''}" aria-label="Slide ${i + 1}" onclick="goToSlide(${i})"></button>`
+    ).join('');
+
+    restartCarouselTimer();
+  }
+
+  function goToSlide(i){
+    slideIndex = i;
+    renderCarousel();
+  }
+
+  function nextSlide(){
+    if (carouselSlides.length === 0) return;
+    slideIndex = (slideIndex + 1) % carouselSlides.length;
+    renderCarousel();
+  }
+
+  function restartCarouselTimer(){
+    if (carouselTimer) clearInterval(carouselTimer);
+    if (!prefersReducedMotion && carouselSlides.length > 1) carouselTimer = setInterval(nextSlide, 4200);
+  }
+
+  renderCarousel();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden){ if (carouselTimer) clearInterval(carouselTimer); }
+    else { restartCarouselTimer(); }
+  });
+
+  // ---- Admin: camp photo upload / remove (in-memory only, this browser tab) ----
+  let photoIdCounter = 1;
+
+  function adminHandlePhotoUpload(event){
+    const file = event.target.files && event.target.files[0];
+    event.target.value = ''; // allow re-selecting the same file later
+    if (!file) return;
+
+    if (!/^image\/(png|jpeg)$/.test(file.type)){
+      alert('Please choose a JPG or PNG image.');
+      return;
+    }
+
+    const statusEl = document.getElementById('adminPhotoUploadStatus');
+    statusEl.textContent = 'Processing photo…';
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        // Resize down to a max width so the page stays fast — no huge base64 blobs
+        const maxWidth = 1280;
+        let w = img.width, h = img.height;
+        if (w > maxWidth){ h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+        carouselSlides.push({
+          id: 'photo' + (photoIdCounter++),
+          kind: 'photo',
+          dataUrl: dataUrl,
+          captionEn: '',
+          captionBn: ''
+        });
+        slideIndex = carouselSlides.length - 1;
+        renderCarousel();
+        renderAdminPhotos();
+        statusEl.textContent = 'Photo added ✓';
+        setTimeout(() => { statusEl.textContent = ''; }, 2500);
+      };
+      img.onerror = () => { statusEl.textContent = 'Could not read that image file.'; };
+      img.src = e.target.result;
+    };
+    reader.onerror = () => { statusEl.textContent = 'Could not read that image file.'; };
+    reader.readAsDataURL(file);
+  }
+
+  function adminRemovePhoto(id){
+    if (!confirm('Remove this photo from the homepage carousel?')) return;
+    carouselSlides = carouselSlides.filter(s => s.id !== id);
+    renderCarousel();
+    renderAdminPhotos();
+  }
+
+  function adminUpdatePhotoCaption(id, lang, value){
+    const slide = carouselSlides.find(s => s.id === id);
+    if (!slide) return;
+    if (lang === 'en') slide.captionEn = value; else slide.captionBn = value;
+    renderCarousel();
+  }
+
+  function renderAdminPhotos(){
+    const grid = document.getElementById('adminPhotoGrid');
+    if (!grid) return;
+    if (carouselSlides.length === 0){
+      grid.innerHTML = '<div class="admin-photo-empty">No photos yet — upload one above.</div>';
+      return;
+    }
+    grid.innerHTML = carouselSlides.map(s => `
+      <div class="admin-photo-card">
+        <div class="admin-photo-thumb">
+          ${s.kind === 'photo' ? `<img src="${s.dataUrl}" alt="">` : s.svg}
+          <span class="admin-photo-badge">${s.kind === 'photo' ? 'Uploaded' : 'Default'}</span>
+          <button type="button" class="admin-photo-remove" title="Remove" onclick="adminRemovePhoto('${s.id}')">✕</button>
+        </div>
+        <input type="text" class="admin-photo-caption-input" placeholder="Caption (English)" value="${(s.captionEn || '').replace(/"/g, '&quot;')}" onblur="adminUpdatePhotoCaption('${s.id}','en',this.value)">
+        <input type="text" class="admin-photo-caption-input" placeholder="ক্যাপশন (বাংলা)" value="${(s.captionBn || '').replace(/"/g, '&quot;')}" onblur="adminUpdatePhotoCaption('${s.id}','bn',this.value)">
+      </div>
+    `).join('');
+  }
+
+  // Restore saved language preference, seed in-memory data, render carousel, then route
+  (function initLang(){
+    let saved = 'en';
+    try { saved = localStorage.getItem('rokterBondhonLang') || 'en'; } catch(e) {}
+    setLang(saved);
+  })();
+  initDonorData();
+  renderCarousel();
+  router();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
